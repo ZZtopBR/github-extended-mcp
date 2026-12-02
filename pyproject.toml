@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-extended-mcp"
+version = "1.1.0"
+description = "MCP server for the GitHub API gaps: gists, starring, profile, notifications."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Luciano de Vasconcellos", email = "contact@t-forge.net" }]
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]>=1.0.0,<2", "requests>=2.28.0", "pydantic>=2.0.0"]
+keywords = ["mcp", "claude", "github", "gists"]
+
+[project.scripts]
+github-extended-mcp = "github_extended_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/ZZtopBR/github-extended-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -8,3 +8,5 @@ venv/
 *.swp
 .DS_Store
 Thumbs.db
+build/
+*.egg-info/

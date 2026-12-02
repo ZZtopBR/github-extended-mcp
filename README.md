@@ -1,5 +1,9 @@
 # GitHub Extended MCP
 
+[![tests](https://github.com/ZZtopBR/github-extended-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/ZZtopBR/github-extended-mcp/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 An MCP server that extends Claude's GitHub capabilities beyond the standard Docker-based server. Covers gists, starring, profile management, notifications, and other API operations.
 
 ## Why
@@ -25,12 +29,16 @@ Use both together for complete GitHub coverage from Claude.
 
 ## Quick Start
 
+Nothing to clone. With [uv](https://docs.astral.sh/uv/) installed, Claude starts the server straight from GitHub (see the config below). To try it by hand:
+
 ```bash
-git clone https://github.com/ZZtopBR/github-extended-mcp.git
-cd github-extended-mcp
-python3 -m venv venv
-source venv/bin/activate    # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+uvx --from git+https://github.com/ZZtopBR/github-extended-mcp github-extended-mcp
+```
+
+Or install it with pip, which gives the same `github-extended-mcp` command:
+
+```bash
+pip install git+https://github.com/ZZtopBR/github-extended-mcp
 ```
 
 ## Token
@@ -43,13 +51,21 @@ Create a Personal Access Token at [github.com/settings/tokens](https://github.co
 {
   "mcpServers": {
     "github-extended": {
-      "command": "/path/to/venv/bin/python",
-      "args": ["/path/to/github-extended-mcp/src/server.py"],
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ZZtopBR/github-extended-mcp", "github-extended-mcp"],
       "env": { "GITHUB_TOKEN": "ghp_your_token_here" }
     }
   }
 }
 ```
+
+**Claude Code:**
+
+```bash
+claude mcp add github-extended -e GITHUB_TOKEN=ghp_your_token_here -- uvx --from git+https://github.com/ZZtopBR/github-extended-mcp github-extended-mcp
+```
+
+Older setups that run `python /path/to/github-extended-mcp/src/server.py` keep working.
 
 ## Using alongside the standard GitHub MCP
 
@@ -64,8 +80,8 @@ Run both for full coverage:
       "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_token" }
     },
     "github-extended": {
-      "command": "/path/to/venv/bin/python",
-      "args": ["/path/to/github-extended-mcp/src/server.py"],
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ZZtopBR/github-extended-mcp", "github-extended-mcp"],
       "env": { "GITHUB_TOKEN": "ghp_token" }
     }
   }
@@ -81,6 +97,17 @@ Run both for full coverage:
 "Update my GitHub bio"
 "Show my unread notifications"
 ```
+
+## Tests
+
+The GitHub API is replaced by a fake, so the tests need no token and no network. They check the request sent, the error handling and that all 10 tools register:
+
+```bash
+pip install .
+python -m unittest discover -s tests -v
+```
+
+They run on every push in GitHub Actions (Python 3.10 and 3.12).
 
 ## License
 
